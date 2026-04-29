@@ -1,0 +1,141 @@
+@model SmartLink.Models.Product
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="space-y-6">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+            <span class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-300">
+                <span class="size-2 rounded-full bg-emerald-600"></span> Inventory Module
+            </span>
+            <h1 class="mt-4 text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Edit Product</h1>
+            <p class="mt-2 text-sm text-gray-500 dark:text-neutral-400 max-w-2xl">Update product details for <strong>@Model.Name</strong>.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-slate-50 px-4 py-2 text-sm text-slate-700 dark:bg-neutral-900 dark:text-neutral-300">
+            <i class="bi bi-upc-scan text-base text-purple-600"></i> @Model.SKU
+        </div>
+    </div>
+
+    <div class="max-w-2xl mx-auto">
+        <div class="moc-card overflow-hidden">
+            <div class="p-6 border-b border-gray-100 dark:border-neutral-800">
+                <div class="flex items-center gap-3">
+                    <span class="moc-icon-box bg-amber-50 text-amber-500 dark:bg-amber-900/20 dark:text-amber-400"><i class="bi bi-pencil-square text-xl"></i></span>
+                    <div>
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-neutral-100">Product Information</h2>
+                        <p class="text-sm text-gray-500 dark:text-neutral-400">Modify the product details below.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6">
+                <form asp-action="Edit">
+                    <input type="hidden" asp-for="ProductID" />
+                    <div asp-validation-summary="ModelOnly" class="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-700/40 dark:bg-red-900/10 dark:text-red-300" role="alert"></div>
+
+                    <div class="space-y-5">
+                        <div>
+                            <label asp-for="Name" class="form-label">
+                                <i class="bi bi-box me-1 text-indigo-500"></i> Product Name
+                            </label>
+                            <input asp-for="Name" class="form-control" placeholder="Enter product name" />
+                            <span asp-validation-for="Name" class="text-xs text-red-600 mt-2 block"></span>
+                        </div>
+
+                        <div>
+                            <label asp-for="SKU" class="form-label">
+                                <i class="bi bi-upc-scan me-1 text-purple-500"></i> SKU
+                            </label>
+                            <input asp-for="SKU" class="form-control" placeholder="e.g., PRD-001" />
+                            <span asp-validation-for="SKU" class="text-xs text-red-600 mt-2 block"></span>
+                        </div>
+
+                        <div>
+                            <label asp-for="Category" class="form-label">
+                                <i class="bi bi-tag-fill me-1 text-cyan-500"></i> Category
+                            </label>
+                            <select asp-for="Category" asp-items="ViewBag.Categories" class="form-select">
+                                <option value="">Select Category</option>
+                            </select>
+                            <span asp-validation-for="Category" class="text-xs text-red-600 mt-2 block"></span>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label asp-for="Price" class="form-label">
+                                    <i class="bi bi-currency-exchange me-1 text-green-500"></i> Price
+                                </label>
+                                <input type="text" id="priceDisplay" class="form-control" inputmode="decimal" placeholder="0.00" value="@Model.Price.ToString("N2")" />
+                                <input type="hidden" asp-for="Price" id="priceHidden" />
+                                <span asp-validation-for="Price" class="text-xs text-red-600 mt-2 block"></span>
+                            </div>
+
+                            <div>
+                                <label asp-for="StockQuantity" class="form-label">
+                                    <i class="bi bi-layers me-1 text-amber-500"></i> Stock Quantity
+                                </label>
+                                <input type="text" id="qtyDisplay" class="form-control" inputmode="numeric" placeholder="0" value="@Model.StockQuantity.ToString("N0")" />
+                                <input type="hidden" asp-for="StockQuantity" id="qtyHidden" />
+                                <span asp-validation-for="StockQuantity" class="text-xs text-red-600 mt-2 block"></span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 pt-2">
+                            <button type="submit" class="btn-moc-primary w-full sm:w-auto inline-flex items-center justify-center gap-x-2">
+                                <i class="bi bi-check2-circle"></i> Save Changes
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+    (function() {
+        const pDisp = document.getElementById('priceDisplay');
+        const pHid = document.getElementById('priceHidden');
+        const qDisp = document.getElementById('qtyDisplay');
+        const qHid = document.getElementById('qtyHidden');
+
+        function formatNumber(val, decimals = 0) {
+            let parts = val.toString().split(".");
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            return parts.join(".");
+        }
+
+        function handleInput(display, hidden, isDecimal) {
+            display.addEventListener('input', function() {
+                let val = this.value.replace(/,/g, '');
+                if (isDecimal) {
+                    val = val.replace(/[^0-9.]/g, '');
+                    const dots = val.split('.');
+                    if (dots.length > 2) val = dots[0] + '.' + dots.slice(1).join('');
+                } else {
+                    val = val.replace(/[^0-9]/g, '');
+                }
+                hidden.value = val || 0;
+                let cursorPos = this.selectionStart;
+                let oldLen = this.value.length;
+                this.value = formatNumber(val, isDecimal ? 2 : 0);
+                let newLen = this.value.length;
+                this.setSelectionRange(cursorPos + (newLen - oldLen), cursorPos + (newLen - oldLen));
+            });
+        }
+
+        if (pDisp && pHid) {
+            pHid.value = "@Model.Price";
+            handleInput(pDisp, pHid, true);
+        }
+        if (qDisp && qHid) {
+            qHid.value = "@Model.StockQuantity";
+            handleInput(qDisp, qHid, false);
+        }
+    })();
+    </script>
+}
+

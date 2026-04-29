@@ -1,0 +1,147 @@
+@inject IConfiguration Configuration
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>@ViewData["Title"] - SmartLink</title>
+    <link rel="manifest" href="/manifest.json" />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SmartLink" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <meta name="user-authenticated" content="true" />
+    }
+
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SmartLink.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+</head>
+
+<body class="bg-gray-50 text-gray-900 dark:bg-neutral-900 dark:text-neutral-300">
+
+@if (ViewData["HideLayout"] is not true)
+{
+<header class="flex flex-wrap sm:justify-start sm:flex-nowrap w-full bg-white text-sm py-3 dark:bg-neutral-800">
+
+<nav class="max-w-[85rem] w-full mx-auto px-4 sm:flex sm:items-center sm:justify-between overflow-visible">
+
+    <!-- LEFT -->
+    <div class="flex items-center justify-between gap-x-3">
+        <a class="flex-none flex items-center gap-x-2 text-lg font-bold text-gray-900 dark:text-white"
+           asp-controller="Home" asp-action="Index">
+            <img src="~/images/smartlink-logo.jpg" class="size-8 rounded-lg" />
+            SmartLink
+        </a>
+    </div>
+
+    <!-- RIGHT NAV -->
+    <div class="flex flex-col gap-5 mt-5 sm:flex-row sm:items-center sm:justify-end sm:mt-0 sm:ps-5">
+
+        <a class="font-medium text-gray-600 hover:text-gray-900 dark:text-neutral-400 dark:hover:text-white"
+           asp-controller="Home" asp-action="Index">
+            <i class="bi bi-grid-1x2 mr-1"></i> Dashboard
+        </a>
+
+        <!-- SELF SERVICE -->
+        <div class="relative group">
+            <button type="button"
+                class="font-medium text-gray-600 hover:text-indigo-600 dark:text-neutral-400 dark:hover:text-white flex items-center gap-x-1">
+                <i class="bi bi-person-lines-fill mr-1"></i> Self-Service
+                <i class="bi bi-chevron-down text-xs"></i>
+            </button>
+
+            <div class="absolute left-0 top-full mt-2 w-64 bg-white/90 backdrop-blur-lg dark:bg-neutral-900/90 border border-gray-200 dark:border-neutral-700 rounded-xl shadow-xl z-50
+                        opacity-0 invisible translate-y-2
+                        group-hover:opacity-100 group-hover:visible group-hover:translate-y-0
+                        group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0
+                        transition-all duration-200">
+
+                <a asp-controller="LeaveRequests" asp-action="Create" class="block px-4 py-3 text-sm hover:bg-gray-50 dark:hover:bg-neutral-800">📅 File Leave Request</a>
+                <a asp-controller="LeaveRequests" asp-action="Index" asp-route-view="my" class="block px-4 py-3 text-sm hover:bg-gray-50 dark:hover:bg-neutral-800">📂 My Leave History</a>
+                <a asp-controller="Payroll" asp-action="MyPayslip" class="block px-4 py-3 text-sm hover:bg-gray-50 dark:hover:bg-neutral-800">💰 View My Payslip</a>
+                <a asp-area="Identity" asp-page="/Account/Manage/Index" class="block px-4 py-3 text-sm hover:bg-gray-50 dark:hover:bg-neutral-800">🔐 Account Security</a>
+            </div>
+        </div>
+
+        @if (User.IsInRole("SuperAdmin"))
+        {
+            <a class="font-medium text-gray-600 hover:text-gray-900 dark:text-neutral-400 dark:hover:text-white"
+               asp-controller="Accounting" asp-action="Index">
+                <i class="bi bi-journal-text mr-1"></i> Accounting
+            </a>
+        }
+
+        <a class="font-medium text-gray-600 hover:text-gray-900 dark:text-neutral-400 dark:hover:text-white"
+           asp-controller="Home" asp-action="Privacy">
+            <i class="bi bi-shield-check mr-1"></i> Privacy
+        </a>
+
+        <!-- Notification Bell -->
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <partial name="_NotificationBell" />
+        }
+
+        <!-- Login / Logout -->
+        <partial name="_LoginPartial" />
+
+    </div>
+
+</nav>
+</header>
+}
+
+<div class="container mx-auto px-6">
+    <!-- Push Notification Banner -->
+    <div id="push-banner" class="hidden fixed bottom-4 right-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-2xl shadow-2xl z-50 max-w-sm border border-blue-500/30 backdrop-blur-sm">
+        <div class="p-5">
+            <div class="flex items-start gap-4">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-bell-fill text-2xl text-blue-200"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-lg mb-1">Stay Updated</h3>
+                    <p class="text-sm text-blue-100 mb-4">Enable push notifications to receive real-time updates about leave requests, payroll, and inventory changes.</p>
+                    <div class="flex gap-3">
+                        <button onclick="window.enablePushNotifications()" class="px-4 py-2 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition-colors text-sm">
+                            <i class="bi bi-check-circle mr-1"></i> Enable
+                        </button>
+                        <button onclick="window.dismissPushBanner()" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors text-sm">
+                            Dismiss
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="py-6">
+        @RenderBody()
+    </main>
+</div>
+
+<footer class="text-center py-6 text-sm text-gray-500">
+    © 2026 SmartLink
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/preline/preline.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+<script src="~/js/fcm-init.js" asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+<script>document.body.classList.add('ready');</script>
+
+</body>
+</html>

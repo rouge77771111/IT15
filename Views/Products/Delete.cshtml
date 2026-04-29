@@ -1,0 +1,117 @@
+@model SmartLink.Models.Product
+
+@{
+    ViewData["Title"] = "Archive Product";
+}
+
+<!-- Breadcrumb Navigation -->
+<div class="mb-6">
+    <a asp-controller="Products" asp-action="Index" class="text-sm font-medium text-gray-400 hover:text-gray-600 dark:text-neutral-500 dark:hover:text-neutral-300 transition-colors">
+        ← Back to Inventory
+    </a>
+</div>
+
+<!-- Hero Banner -->
+<div class="mb-8 mt-2 sm:mb-10">
+    <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-600 border border-rose-100 dark:bg-rose-900/30 dark:border-rose-800 dark:text-rose-400 tracking-wide uppercase">
+            <i class="bi bi-exclamation-triangle"></i> Archive Confirmation
+        </span>
+        <span class="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full text-[11px] font-semibold bg-gray-50 text-gray-500 border border-gray-200 dark:bg-neutral-800 dark:border-neutral-700 dark:text-neutral-400 tracking-wide uppercase">
+            <i class="bi bi-box-seam"></i> SKU: @Model.SKU
+        </span>
+    </div>
+    <h1 class="text-3xl sm:text-[2.5rem] font-bold text-gray-900 dark:text-white mb-2 tracking-tight">Archive Product</h1>
+    <p class="text-gray-500 text-[15px] dark:text-neutral-400 font-medium">Review the product details below before archiving</p>
+</div>
+
+<!-- Warning -->
+<div class="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-start gap-3 mb-6">
+    <span class="shrink-0 inline-flex justify-center items-center size-[40px] rounded-lg bg-amber-100 text-amber-800"><i class="bi bi-exclamation-triangle-fill"></i></span>
+    <div>
+        <h3 class="text-sm font-semibold text-gray-800 mb-1">Are you sure you want to archive this product?</h3>
+        <p class="text-xs text-gray-500 mb-0">This product will be moved to the <strong>Archived</strong> section with stock set to zero.</p>
+    </div>
+</div>
+
+<!-- Product Details -->
+<div class="flex items-center gap-x-2 mb-4">
+    <i class="bi bi-info-circle text-gray-400"></i>
+    <h2 class="text-xs font-bold text-gray-900 uppercase tracking-widest dark:text-neutral-200">Product Details</h2>
+</div>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8">
+    <div class="flex flex-col bg-white border border-gray-100 shadow-sm rounded-[1.25rem] dark:bg-neutral-900 dark:border-neutral-800">
+        <div class="p-4 md:p-5 flex gap-x-4">
+            <div class="shrink-0 flex justify-center items-center size-[46px] bg-cyan-100 text-cyan-800 rounded-lg dark:bg-cyan-900/40 dark:text-cyan-400"><i class="bi bi-upc-scan text-xl"></i></div>
+            <div class="grow"><p class="text-xs uppercase tracking-wide text-gray-500 dark:text-neutral-400">SKU Code</p><h3 class="text-xl font-medium text-gray-800 mt-1 dark:text-white">@Model.SKU</h3></div>
+        </div>
+    </div>
+    <div class="flex flex-col bg-white border border-gray-100 shadow-sm rounded-[1.25rem] dark:bg-neutral-900 dark:border-neutral-800">
+        <div class="p-4 md:p-5 flex gap-x-4">
+            <div class="shrink-0 flex justify-center items-center size-[46px] bg-indigo-100 text-indigo-800 rounded-lg dark:bg-indigo-900/40 dark:text-indigo-400"><i class="bi bi-box-seam text-xl"></i></div>
+            <div class="grow"><p class="text-xs uppercase tracking-wide text-gray-500 dark:text-neutral-400">Product Name</p><h3 class="text-xl font-medium text-gray-800 mt-1 dark:text-white">@Model.Name</h3></div>
+        </div>
+    </div>
+    <div class="flex flex-col bg-white border border-gray-100 shadow-sm rounded-[1.25rem] dark:bg-neutral-900 dark:border-neutral-800">
+        <div class="p-4 md:p-5 flex gap-x-4">
+            <div class="shrink-0 flex justify-center items-center size-[46px] bg-purple-100 text-purple-800 rounded-lg dark:bg-purple-900/40 dark:text-purple-400"><i class="bi bi-tag-fill text-xl"></i></div>
+            <div class="grow"><p class="text-xs uppercase tracking-wide text-gray-500 dark:text-neutral-400">Category</p><h3 class="text-xl font-medium text-gray-800 mt-1 dark:text-white">@(string.IsNullOrEmpty(Model.Category) ? "Uncategorized" : Model.Category)</h3></div>
+        </div>
+    </div>
+    <div class="flex flex-col bg-white border border-gray-100 shadow-sm rounded-[1.25rem] dark:bg-neutral-900 dark:border-neutral-800">
+        <div class="p-4 md:p-5 flex gap-x-4">
+            <div class="shrink-0 flex justify-center items-center size-[46px] bg-amber-100 text-amber-800 rounded-lg dark:bg-amber-900/40 dark:text-amber-400"><i class="bi bi-stack text-xl"></i></div>
+            <div class="grow">
+                <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-neutral-400">Current Stock</p>
+                <h3 class="text-xl font-medium text-gray-800 mt-1 dark:text-white">@Model.StockQuantity</h3>
+                @if (Model.StockQuantity == 0)
+                { <span class="inline-flex items-center gap-x-1 py-0.5 px-2 rounded-md bg-red-100 text-red-800 text-xs font-medium"><i class="bi bi-x-circle-fill"></i> Out of Stock</span> }
+                else if (Model.StockQuantity <= 10)
+                { <span class="inline-flex items-center gap-x-1 py-0.5 px-2 rounded-md bg-amber-100 text-amber-800 text-xs font-medium"><i class="bi bi-exclamation-triangle-fill"></i> Low Stock</span> }
+                else
+                { <span class="inline-flex items-center gap-x-1 py-0.5 px-2 rounded-md bg-green-100 text-green-800 text-xs font-medium"><i class="bi bi-check-circle-fill"></i> In Stock</span> }
+            </div>
+        </div>
+    </div>
+    <div class="flex flex-col bg-white border border-gray-100 shadow-sm rounded-[1.25rem] dark:bg-neutral-900 dark:border-neutral-800">
+        <div class="p-4 md:p-5 flex gap-x-4">
+            <div class="shrink-0 flex justify-center items-center size-[46px] bg-green-100 text-green-800 rounded-lg dark:bg-green-900/40 dark:text-green-400"><i class="bi bi-currency-exchange text-xl"></i></div>
+            <div class="grow"><p class="text-xs uppercase tracking-wide text-gray-500 dark:text-neutral-400">Unit Price</p><h3 class="text-xl font-medium text-gray-800 mt-1 dark:text-white">₱@Model.Price.ToString("N2")</h3></div>
+        </div>
+    </div>
+    <div class="flex flex-col bg-white border border-gray-100 shadow-sm rounded-[1.25rem] dark:bg-neutral-900 dark:border-neutral-800">
+        <div class="p-4 md:p-5 flex gap-x-4">
+            <div class="shrink-0 flex justify-center items-center size-[46px] bg-gray-100 text-gray-800 rounded-lg dark:bg-neutral-800 dark:text-neutral-400"><i class="bi bi-clock-history text-xl"></i></div>
+            <div class="grow"><p class="text-xs uppercase tracking-wide text-gray-500 dark:text-neutral-400">Last Updated</p><h3 class="text-xl font-medium text-gray-800 mt-1 dark:text-white">@Model.LastUpdated.ToString("MMM dd, yyyy")</h3></div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="moc-card mb-6 overflow-hidden">
+    <div class="p-6">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-x-3">
+                <span class="inline-flex justify-center items-center size-[38px] rounded-lg bg-rose-50 text-rose-500 dark:bg-rose-900/20 dark:text-rose-400"><i class="bi bi-archive text-lg"></i></span>
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 dark:text-neutral-200">Confirm Archive</h3>
+                    <span class="text-xs text-gray-500 dark:text-neutral-500">This will move the product to the archived section</span>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <a asp-action="Index" class="btn-moc-outline inline-flex items-center gap-x-2">
+                    <i class="bi bi-arrow-left"></i> Cancel
+                </a>
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="ProductID" />
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-moc-danger inline-flex items-center gap-x-2">
+                        <i class="bi bi-archive"></i> Archive Product
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,128 @@
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+    ViewData["HideLayout"] = true;
+}
+
+<div class="flex min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-neutral-950 dark:via-neutral-900 dark:to-indigo-950 relative items-center justify-center p-6">
+
+  <!-- Absolute Theme Toggle for Login Gateway -->
+  <div class="absolute top-4 right-4 sm:top-6 sm:right-8 z-50">
+      <button type="button" class="hs-dark-mode-active:hidden block hs-dark-mode p-2 inline-flex justify-center items-center gap-x-2 rounded-lg border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 transition-colors" data-hs-theme-click-value="dark" aria-label="Enable Dark Mode">
+          <svg class="shrink-0 size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+      </button>
+      <button type="button" class="hs-dark-mode-active:block hidden hs-dark-mode p-2 inline-flex justify-center items-center gap-x-2 rounded-lg border border-transparent bg-neutral-800 text-amber-400 hover:bg-neutral-700 focus:outline-none focus:bg-neutral-700 transition-colors" data-hs-theme-click-value="light" aria-label="Enable Light Mode">
+          <svg class="shrink-0 size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+      </button>
+  </div>
+
+  <div class="flex w-full max-w-6xl min-h-[720px] bg-white dark:bg-neutral-900 rounded-[2rem] overflow-hidden shadow-2xl">
+
+    <!-- Left Side: Branding & Marketing (Hidden on mobile) -->
+    <div class="hidden lg:flex flex-col justify-between w-1/2 p-12 bg-gradient-to-br from-sky-300 via-violet-600 to-indigo-900 text-white rounded-[1.5rem] m-3">
+      <div>
+        <div class="flex items-center gap-x-3">
+          <img src="~/images/smartlink-logo.jpg" alt="SMARTlink" class="h-16 w-16 rounded-3xl object-contain bg-white p-1 shadow-sm ring-1 ring-white/30" />
+          <div>
+            <p class="text-xl font-bold text-white">SMARTlink</p>
+            <p class="text-sm text-white/80">Mobile ERP. Real-time. Connected.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-md">
+        <p class="text-5xl font-bold mb-8">*</p>
+
+        <h1 class="text-4xl font-bold text-white leading-tight mb-4 drop-shadow-lg">
+          Link Smartly.
+        </h1>
+        <p class="text-lg text-white/80 leading-relaxed">
+          Smarter control for your business, Linking your stock. Simplifying your flow.
+        </p>
+      </div>
+
+      <div>
+        <p class="text-sm text-white/70">
+          &copy; 2026 SMARTlink Inc. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Side: Login Form -->
+    <div class="flex-1 flex flex-col items-center justify-center p-6 sm:p-12 bg-white dark:bg-neutral-900">
+      <div class="w-full max-w-[360px] mx-auto">
+        <div class="mb-10 lg:hidden text-center">
+           <div class="flex items-center justify-center gap-x-3 mb-8">
+              <img src="~/images/smartlink-logo.jpg" alt="SMARTlink" class="h-16 w-16 rounded-3xl object-contain bg-white p-1 shadow-sm ring-1 ring-gray-200 dark:bg-neutral-900 dark:ring-neutral-700" />
+              <div class="text-left">
+                <p class="text-lg font-bold text-gray-800 dark:text-white">SMARTlink</p>
+                <p class="text-[11px] uppercase tracking-[0.25em] text-gray-400 dark:text-neutral-500">Mobile ERP. Real-time. Connected.</p>
+              </div>
+           </div>
+        </div>
+
+        <div class="mb-8">
+          <p class="text-5xl font-bold text-violet-600 mb-4">*</p>
+          <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Log in to your account</h2>
+          <p class="mt-2 text-sm text-gray-500 dark:text-neutral-400">
+            Enter your email and password to access your dashboard.
+          </p>
+        </div>
+
+        <form id="account" method="post" class="space-y-5">
+          <div asp-validation-summary="ModelOnly" class="text-xs text-red-600 bg-red-50 p-3 rounded-lg dark:bg-red-500/10 dark:text-red-400" role="alert"></div>
+
+          <!-- Email -->
+          <div>
+            <label asp-for="Input.Email" class="block text-sm font-semibold mb-2 text-gray-800 dark:text-white">Email address</label>
+            <input asp-for="Input.Email" class="py-3 px-4 block w-full border border-gray-200 rounded-xl text-sm bg-white shadow-sm focus:border-violet-500 focus:ring-violet-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500" required placeholder="you@example.com">
+            <span asp-validation-for="Input.Email" class="text-xs text-red-600 mt-2 block"></span>
+          </div>
+
+          <!-- Password -->
+          <div>
+            <div class="mb-2">
+              <label asp-for="Input.Password" class="block text-sm font-semibold text-gray-800 dark:text-white">Password</label>
+            </div>
+            <div class="relative">
+              <input asp-for="Input.Password" type="password" id="loginPasswordField" class="py-3 px-4 pe-11 block w-full border border-gray-200 rounded-xl text-sm bg-white shadow-sm focus:border-violet-500 focus:ring-violet-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-300 dark:placeholder-neutral-500" required placeholder="••••••••">
+              <button type="button" id="toggleLoginPassword" class="absolute inset-y-0 end-0 flex items-center z-20 px-3 cursor-pointer text-gray-400 rounded-e-md hover:text-violet-600 dark:hover:text-white transition-colors">
+                <i class="bi bi-eye" id="toggleLoginIcon"></i>
+              </button>
+            </div>
+            <span asp-validation-for="Input.Password" class="text-xs text-red-600 mt-2 block"></span>
+          </div>
+
+          <button type="submit" class="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-semibold rounded-xl border border-transparent bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:from-violet-700 hover:to-indigo-700 focus:outline-none disabled:opacity-50 disabled:pointer-events-none transition-all shadow-lg shadow-violet-500/30">
+            Continue with Email <i class="bi bi-chevron-right text-xs"></i>
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+    (function () {
+        const toggle = document.getElementById('toggleLoginPassword');
+        const field  = document.getElementById('loginPasswordField');
+        const icon   = document.getElementById('toggleLoginIcon');
+        if (!toggle || !field || !icon) return;
+        toggle.addEventListener('click', function () {
+            const isPassword = field.type === 'password';
+            field.type = isPassword ? 'text' : 'password';
+            icon.className = isPassword ? 'bi bi-eye-slash' : 'bi bi-eye';
+        });
+    })();
+    </script>
+}

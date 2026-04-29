@@ -1,0 +1,210 @@
+@{
+    ViewData["Title"] = "Command Center";
+    bool isSuperAdmin = User.IsInRole("SuperAdmin");
+    bool isSystemAdmin = User.IsInRole("SystemAdmin");
+}
+
+<div class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-neutral-950 dark:via-neutral-900 dark:to-indigo-950 -m-6 p-6 sm:p-10">
+
+<!-- Hero Header -->
+<div class="mb-10 rounded-[2rem] bg-gradient-to-br from-sky-300 via-violet-600 to-indigo-900 p-8 sm:p-10 text-white shadow-2xl shadow-indigo-500/20">
+
+    @if (isSuperAdmin)
+    {
+        <div class="flex flex-col gap-1">
+            <a asp-area="Identity" asp-page="/Account/Manage/Index"
+               class="text-2xl sm:text-3xl font-bold tracking-tight hover:underline">
+                @ViewBag.UserEmail!
+            </a>
+
+            <p class="text-white/80 text-base sm:text-lg">
+                Super Admin Overview &amp; Control Panel
+            </p>
+        </div>
+    }
+    else if (isSystemAdmin)
+    {
+        <div class="flex flex-col gap-1">
+            <a asp-area="Identity" asp-page="/Account/Manage/Index"
+               class="text-2xl sm:text-3xl font-bold tracking-tight hover:underline">
+                @ViewBag.UserEmail!
+            </a>
+
+            <p class="text-white/80 text-base sm:text-lg">
+                System Admin Overview &amp; Control Panel
+            </p>
+        </div>
+    }
+
+</div>
+
+@if (!isSystemAdmin)
+{
+<!-- Business Overview -->
+<div class="mb-12">
+    <div class="flex items-center gap-x-2 mb-4">
+        <i class="bi bi-bar-chart text-violet-500"></i>
+        <h2 class="text-sm font-bold text-gray-900 uppercase tracking-widest dark:text-neutral-200">Business Overview</h2>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">
+        <!-- Card: Products -->
+        <div class="bg-white/90 backdrop-blur border border-white rounded-2xl p-3 sm:p-5 dark:bg-neutral-900 dark:border-neutral-800 shadow-lg shadow-gray-200/50 min-w-0">
+            <div class="flex items-center justify-between gap-x-2">
+                <div class="flex items-center gap-x-2 sm:gap-x-4 min-w-0">
+                    <div class="shrink-0 flex justify-center items-center size-8 sm:size-12 bg-indigo-50 text-indigo-600 rounded-xl dark:bg-indigo-900/20 dark:text-indigo-400">
+                        <i class="bi bi-box-seam text-base sm:text-xl"></i>
+                    </div>
+                    <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-neutral-500 truncate" title="Products">Products</p>
+                </div>
+                <h3 class="text-lg sm:text-2xl font-bold text-gray-900 dark:text-neutral-200 truncate" title="@ViewBag.TotalProducts">@ViewBag.TotalProducts</h3>
+            </div>
+        </div>
+
+        <!-- Card: Alerts -->
+        <div class="bg-white/90 backdrop-blur border border-white rounded-2xl p-3 sm:p-5 dark:bg-neutral-900 dark:border-neutral-800 shadow-lg shadow-gray-200/50 min-w-0">
+            <div class="flex items-center justify-between gap-x-2">
+                <div class="flex items-center gap-x-2 sm:gap-x-4 min-w-0">
+                    <div class="shrink-0 flex justify-center items-center size-8 sm:size-12 bg-purple-50 text-purple-600 rounded-xl dark:bg-purple-900/20 dark:text-purple-400">
+                        <i class="bi bi-exclamation-circle text-base sm:text-xl"></i>
+                    </div>
+                    <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-neutral-500 truncate" title="Alerts">Alerts</p>
+                </div>
+                <h3 class="text-lg sm:text-2xl font-bold text-gray-900 dark:text-neutral-200 truncate" title="@ViewBag.LowStockCount">@ViewBag.LowStockCount</h3>
+            </div>
+        </div>
+
+        <!-- Card: Value -->
+        <div class="col-span-2 sm:col-span-1 bg-white/90 backdrop-blur border border-white rounded-2xl p-3 sm:p-5 dark:bg-neutral-900 dark:border-neutral-800 shadow-lg shadow-gray-200/50 min-w-0">
+            <div class="flex items-center justify-between gap-x-2">
+                <div class="flex items-center gap-x-2 sm:gap-x-4 min-w-0">
+                    <div class="shrink-0 flex justify-center items-center size-8 sm:size-12 bg-sky-50 text-sky-600 rounded-xl dark:bg-sky-900/20 dark:text-sky-400">
+                        <i class="bi bi-wallet2 text-base sm:text-xl"></i>
+                    </div>
+                    <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-neutral-500 truncate" title="Value">Value</p>
+                </div>
+                <h3 class="text-lg sm:text-2xl font-bold text-gray-900 dark:text-neutral-200 truncate" title="₱@Convert.ToDecimal(ViewBag.TotalValue).ToString("N2")">
+                    <span class="truncate">₱@Convert.ToDecimal(ViewBag.TotalValue).ToString("N2")</span>
+                </h3>
+            </div>
+        </div>
+
+        @if (isSuperAdmin || isSystemAdmin)
+        {
+            <!-- Card: Audit Logs -->
+            <div class="col-span-2 sm:col-span-1 bg-white/90 backdrop-blur border border-white rounded-2xl p-3 sm:p-5 dark:bg-neutral-900 dark:border-neutral-800 shadow-lg shadow-gray-200/50 min-w-0">
+                <a asp-controller="Settings" asp-action="AuditLogs" class="flex items-center justify-between gap-x-2">
+                    <div class="flex items-center gap-x-2 sm:gap-x-4 min-w-0">
+                        <div class="shrink-0 flex justify-center items-center size-8 sm:size-12 bg-violet-50 text-violet-600 rounded-xl dark:bg-violet-900/20 dark:text-violet-400">
+                            <i class="bi bi-list-columns-reverse text-base sm:text-xl"></i>
+                        </div>
+                        <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-neutral-500 truncate" title="Audit Logs">Audit Logs</p>
+                    </div>
+                    <h3 class="text-sm sm:text-lg font-bold text-violet-600 dark:text-violet-400">View</h3>
+                </a>
+            </div>
+        }
+    </div>
+</div>
+}
+
+<!-- Quick Access -->
+<div class="mb-12">
+    <div class="flex items-center gap-x-2 mb-6">
+        <i class="bi bi-lightning text-violet-500"></i>
+        <h2 class="text-sm font-bold text-gray-900 uppercase tracking-widest dark:text-neutral-200">Quick Access</h2>
+    </div>
+
+    <div class="grid @(isSystemAdmin ? "grid-cols-1" : "sm:grid-cols-2") gap-6">
+        @if (!isSystemAdmin)
+        {
+        <!-- Inventory Card -->
+        <div class="flex flex-col bg-white/90 backdrop-blur border border-white rounded-3xl dark:bg-neutral-900 dark:border-neutral-800 overflow-hidden shadow-lg shadow-gray-200/50 hover:-translate-y-1 transition-all">
+            <div class="p-6 flex-grow">
+                <div class="flex items-center gap-x-4 mb-6">
+                    <div class="size-14 flex justify-center items-center bg-indigo-50 text-indigo-600 rounded-2xl dark:bg-indigo-900/20 dark:text-indigo-400">
+                        <i class="bi bi-box-seam text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Inventory Management</h3>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-neutral-500">Products &amp; Stock Control</p>
+                    </div>
+                </div>
+                <p class="text-gray-500 dark:text-neutral-400 text-sm leading-relaxed mb-6">View stock levels, adjust prices, and manage product details across all warehouses.</p>
+            </div>
+            <a asp-controller="Products" asp-action="Index" class="group py-4 px-6 inline-flex justify-center items-center gap-x-2 text-sm font-bold bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:from-violet-700 hover:to-indigo-700 transition-all">
+                Go to Inventory <i class="bi bi-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+            </a>
+        </div>
+        }
+
+        <!-- Admin Card -->
+        <div class="flex flex-col bg-white/90 backdrop-blur border border-white rounded-3xl dark:bg-neutral-900 dark:border-neutral-800 overflow-hidden shadow-lg shadow-gray-200/50 hover:-translate-y-1 transition-all">
+            <div class="p-6 flex-grow">
+                <div class="flex items-center gap-x-4 mb-6">
+                    <div class="size-14 flex justify-center items-center bg-purple-50 text-purple-600 rounded-2xl dark:bg-purple-900/20 dark:text-purple-400">
+                        <i class="bi bi-people text-2xl"></i>
+                    </div>
+                    <div>
+                        @if (isSuperAdmin) {
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Manage System Admins</h3>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-neutral-500">Beta-Level Accounts</p>
+                        } else {
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Manage User Accounts</h3>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-neutral-500">Staff &amp; Employees</p>
+                        }
+                    </div>
+                </div>
+                <p class="text-gray-500 dark:text-neutral-400 text-sm leading-relaxed mb-6">
+                    @(isSuperAdmin ? "Create and manage System Administrator accounts (Beta) with elevated privileges." : "Manage Managers, Warehouse Staff, and Employee accounts and their permissions.")
+                </p>
+            </div>
+            <a asp-controller="Users" asp-action="Index" class="group py-4 px-6 inline-flex justify-center items-center gap-x-2 text-sm font-bold bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:from-violet-700 hover:to-indigo-700 transition-all">
+                Manage Users <i class="bi bi-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Config & Leaves Row -->
+<div class="grid sm:grid-cols-2 gap-6 mb-12">
+    <!-- System Config -->
+    <div class="flex flex-col bg-white/90 backdrop-blur border border-white rounded-3xl dark:bg-neutral-900 dark:border-neutral-800 overflow-hidden shadow-lg shadow-gray-200/50 hover:-translate-y-1 transition-all">
+        <div class="p-6 flex-grow flex flex-col">
+            <div class="flex items-center gap-x-4 mb-6">
+                <div class="size-14 flex justify-center items-center bg-sky-50 text-sky-600 rounded-2xl dark:bg-sky-900/20 dark:text-sky-400">
+                    <i class="bi bi-gear text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">System Configuration</h3>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-neutral-500">Settings &amp; Thresholds</p>
+                </div>
+            </div>
+            <p class="text-gray-500 dark:text-neutral-400 text-sm leading-relaxed mb-6">Manage global settings, tax rates, low stock thresholds, and company information.</p>
+        </div>
+        <a asp-controller="Settings" asp-action="Index" class="group py-4 px-6 inline-flex justify-center items-center gap-x-2 text-sm font-bold bg-white/70 text-gray-900 hover:bg-indigo-50 border-t border-gray-100 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800 dark:border-neutral-800 transition-all">
+            Open Settings <i class="bi bi-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+        </a>
+    </div>
+
+    <!-- Staff Leaves -->
+    <div class="flex flex-col bg-white/90 backdrop-blur border border-white rounded-3xl dark:bg-neutral-900 dark:border-neutral-800 overflow-hidden shadow-lg shadow-gray-200/50 hover:-translate-y-1 transition-all">
+        <div class="p-6 flex-grow flex flex-col">
+            <div class="flex items-center gap-x-4 mb-6">
+                <div class="size-14 flex justify-center items-center bg-violet-50 text-violet-600 rounded-2xl dark:bg-violet-900/20 dark:text-violet-400">
+                    <i class="bi bi-calendar4-week text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">@(isSuperAdmin ? "Manage System Admin Leaves" : "Manage Manager Leaves")</h3>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 dark:text-neutral-500">Review &amp; Approve</p>
+                </div>
+            </div>
+            <p class="text-gray-500 dark:text-neutral-400 text-sm leading-relaxed mb-6">@(isSuperAdmin ? "Review and approve System Admin leave applications. Pending requests require your attention." : "Review and approve employee leave applications. Pending requests require your attention.")</p>
+        </div>
+        <a asp-controller="LeaveRequests" asp-action="Index" class="group py-4 px-6 inline-flex justify-center items-center gap-x-2 text-sm font-bold bg-white/70 text-gray-900 hover:bg-indigo-50 border-t border-gray-100 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800 dark:border-neutral-800 transition-all">
+            Review Requests <i class="bi bi-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+        </a>
+    </div>
+</div>
+
+</div>

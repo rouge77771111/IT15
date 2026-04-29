@@ -1,0 +1,180 @@
+@model SmartLink.Models.Product
+
+@{
+    ViewData["Title"] = "Add New Product";
+}
+
+<div class="space-y-6">
+    <div class="flex flex-col gap-4">
+        <a asp-action="Index" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-700 dark:text-neutral-400 dark:hover:text-neutral-200">
+            <i class="bi bi-chevron-left text-base"></i> Back to Inventory
+        </a>
+        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+                <span class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-300">
+                    <span class="size-2 rounded-full bg-emerald-600"></span> Inventory Module
+                </span>
+                <h1 class="mt-4 text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Add New Product</h1>
+                <p class="mt-2 text-sm text-gray-500 dark:text-neutral-400 max-w-2xl">Register a new item in the product catalog.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-2xl mx-auto">
+        <div class="moc-card overflow-hidden">
+            <div class="p-6 border-b border-gray-100 dark:border-neutral-800">
+                <div class="flex items-center gap-3">
+                    <span class="moc-icon-box bg-[#f4f2ff] text-[#5e4dcd] dark:bg-indigo-900/20 dark:text-indigo-400">
+                        <i class="bi bi-box-seam text-xl"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-neutral-100">Product Information</h2>
+                        <p class="text-sm text-gray-500 dark:text-neutral-400">Fill in the details for your new catalog item.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6">
+                <form asp-action="Create">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-700/40 dark:bg-red-900/10 dark:text-red-300">
+                    </div>
+
+                    <div class="space-y-5">
+
+                        <!-- PRODUCT NAME -->
+                        <div>
+                            <label asp-for="Name" class="form-label">
+                                <i class="bi bi-box me-1 text-indigo-500"></i> Product Name
+                            </label>
+                            <input asp-for="Name" class="form-control" placeholder="Enter product name" />
+                            <span asp-validation-for="Name" class="text-xs text-red-600 mt-2 block"></span>
+                        </div>
+
+                        <!-- SKU -->
+                        <div>
+                            <label asp-for="SKU" class="form-label">
+                                <i class="bi bi-upc-scan me-1 text-purple-500"></i> SKU
+                            </label>
+                            <input asp-for="SKU" class="form-control" placeholder="e.g., PRD-001" />
+                            <span asp-validation-for="SKU" class="text-xs text-red-600 mt-2 block"></span>
+                        </div>
+
+                        <!-- ✅ UPDATED CATEGORY -->
+                        <div>
+                            <label asp-for="Category" class="form-label">
+                                <i class="bi bi-tag-fill me-1 text-cyan-500"></i> Category
+                            </label>
+
+                            <select asp-for="Category" class="form-select">
+                                <option value="">Select Category</option>
+                                <option value="Shorts">Shorts</option>
+                                <option value="Skirts">Skirts</option>
+                                <option value="Dresses">Dresses</option>
+                                <option value="Co-ords Set">Co-ords Set</option>
+                                <option value="Pants">Pants</option>
+                                <option value="Tops">Tops</option>
+                                <option value="Jackets & Sweaters">Jackets & Sweaters</option>
+                            </select>
+
+                            <span asp-validation-for="Category" class="text-xs text-red-600 mt-2 block"></span>
+                        </div>
+
+                        <!-- PRICE + STOCK -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+
+                            <div>
+                                <label asp-for="Price" class="form-label">
+                                    <i class="bi bi-currency-exchange me-1 text-green-500"></i> Price
+                                </label>
+                                <input id="PriceInput" type="text" class="form-control" placeholder="0.00" />
+                                <input type="hidden" asp-for="Price" id="RawPrice" />
+                                <span asp-validation-for="Price" class="text-xs text-red-600 mt-2 block"></span>
+                            </div>
+
+                            <div>
+                                <label asp-for="StockQuantity" class="form-label">
+                                    <i class="bi bi-layers me-1 text-amber-500"></i> Stock Quantity
+                                </label>
+                                <input id="StockInput" type="text" class="form-control" placeholder="0" />
+                                <input type="hidden" asp-for="StockQuantity" id="RawStock" />
+                                <span asp-validation-for="StockQuantity" class="text-xs text-red-600 mt-2 block"></span>
+                            </div>
+
+                        </div>
+
+                        <!-- SUBMIT -->
+                        <div class="flex gap-3 pt-2">
+                            <button type="submit" class="btn-moc-primary w-full inline-flex items-center justify-center gap-x-2">
+                                <i class="bi bi-check2-circle"></i> Create Product
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const priceInput = document.getElementById('PriceInput');
+            const rawPrice = document.getElementById('RawPrice');
+            const stockInput = document.getElementById('StockInput');
+            const rawStock = document.getElementById('RawStock');
+
+            function formatNumber(val, decimals = 0) {
+                if (!val) return "";
+                const parts = val.toString().split(".");
+                parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                return parts.join(".");
+            }
+
+            function stripCommas(val) {
+                return val.replace(/,/g, "");
+            }
+
+            priceInput.addEventListener('input', function() {
+                let cursor = this.selectionStart;
+                let originalLen = this.value.length;
+
+                let val = stripCommas(this.value).replace(/[^0-9.]/g, "");
+                const decimalCount = (val.match(/\./g) || []).length;
+
+                if (decimalCount > 1)
+                    val = val.substring(0, val.lastIndexOf("."));
+
+                this.value = formatNumber(val, 2);
+                rawPrice.value = val;
+
+                let newLen = this.value.length;
+                this.setSelectionRange(cursor + (newLen - originalLen), cursor + (newLen - originalLen));
+            });
+
+            stockInput.addEventListener('input', function() {
+                let cursor = this.selectionStart;
+                let originalLen = this.value.length;
+
+                let val = stripCommas(this.value).replace(/[^0-9]/g, "");
+
+                this.value = formatNumber(val, 0);
+                rawStock.value = val;
+
+                let newLen = this.value.length;
+                this.setSelectionRange(cursor + (newLen - originalLen), cursor + (newLen - originalLen));
+            });
+
+            if (rawPrice.value)
+                priceInput.value = formatNumber(rawPrice.value, 2);
+
+            if (rawStock.value)
+                stockInput.value = formatNumber(rawStock.value, 0);
+        });
+    </script>
+}
